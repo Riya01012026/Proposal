@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+      max-width: 420px;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    h1 { font-size: 2rem; color: #ff4b6e; margin-bottom: 12px; }
+
+    p { font-size: 1rem; color: #444; line-height: 1.7; margin-bottom: 20px; }
+
+    img { width: 150px; margin: 10px 0 18px; border-radius: 15px; }
+
+    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4b6e;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover { transform: scale(1.07); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22); }
+
+    .secondary { background: #aaa; }
+
+    .hidden { display: none; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 75, 110, 0.6);
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div class="container" id="page1">
+    <h1>Hey My Love 🐾</h1>
+    <img src="https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif" />
+    <p>
+      If you’re here, it means you followed a tiny trail made only for you…
+      which is very *you* and very adorable, my bubu. 💖
+    </p>
+    <button onclick="nextPage()">Continue 🐱</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="container hidden" id="page2">
+    <h1>I’m Sorry 🤍</h1>
+    <img src="https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif" />
+    <p>
+      For the fights, the silly misunderstandings,
+      the moments I could have loved you better…
+      I am truly, deeply sorry, my love.
+      <br /><br />
+      But even in those imperfect moments,
+      my heart never stopped choosing you.
+    </p>
+    <button onclick="nextPage2()">One more thing… ✨</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="container hidden" id="page3">
+    <h1>You Mean Everything 🌙</h1>
+    <img src="https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif" />
+    <p>
+      You are my calm in chaos,
+      my safest place,
+      and the happiness I never want to lose, my bubu.
+      <br /><br />
+      Life feels softer, warmer, and kinder
+      just because you are in it.
+    </p>
+    <button onclick="nextPage3()">Final question… 💌</button>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="container hidden" id="page4">
+    <h1>Hemang… Forever? 💍</h1>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" />
+    <p>
+      I don’t promise a perfect life…
+      but I promise a hand that will never let go,
+      a heart that will always choose you,
+      and a love that will grow every single day.
+      <br /><br />
+      Will you be mine forever, my love?
+    </p>
+
+    <div class="btn-row">
+      <button onclick="showForever()">Yes, always 💖</button>
+      <button class="secondary" onclick="showNo()">No 😭</button>
+    </div>
+  </div>
+
+  <!-- Dramatic No Page -->
+  <div class="container hidden" id="pageNo">
+    <h1>Wait… WHAT?! 😭</h1>
+    <img src="https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif" />
+    <p>
+      This is illegal.
+      This is betrayal.
+      This is emotional damage of the highest level. 🥲
+      <br /><br />
+      Please reconsider your life choices, Hemang.
+      My heart is dramatically rolling on the floor right now.
+    </p>
+    <button onclick="backToYes()">Okay okay… I meant YES 😭💖</button>
+  </div>
+
+  <script>
+    function nextPage() { page1.classList.add("hidden"); page2.classList.remove("hidden"); }
+    function nextPage2() { page2.classList.add("hidden"); page3.classList.remove("hidden"); }
+    function nextPage3() { page3.classList.add("hidden"); page4.classList.remove("hidden"); }
+
+    function showForever() {
+      page4.innerHTML = `
+        <h1>YAYYY Hemang!!! 🥹💖</h1>
+        <img src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif" />
+        <p>
+          This is the beginning of our forever…
+          and I cannot wait to love you in
+          a million tiny, beautiful ways
+          for the rest of my life, my bubu. 🐾
+        </p>
+      `;
+    }
+
+    function showNo() {
+      page4.classList.add("hidden");
+      pageNo.classList.remove("hidden");
+    }
+
+    function backToYes() {
+      pageNo.classList.add("hidden");
+      showForever();
+      page4.classList.remove("hidden");
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 500);
+  </script>
+
+</body>
+</html>
